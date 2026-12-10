@@ -11,7 +11,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Set;
 import java.util.TreeSet;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -44,7 +43,7 @@ final class RestartManager {
     private BukkitTask ticker;
     private boolean stopping;
 
-    private Set<Integer> announcementSeconds = Set.of(180, 120, 90, 60, 30, 5, 4, 3, 2, 1);
+    private List<Integer> announcementSeconds = List.of(180, 120, 90, 60, 30, 5, 4, 3, 2, 1);
     private Sound announcementSound = Sound.BLOCK_NOTE_BLOCK_PLING;
     private Sound finalSound = Sound.BLOCK_NOTE_BLOCK_PLING;
     private float announcementVolume = 1.0F;
@@ -81,6 +80,7 @@ final class RestartManager {
     }
 
     void reloadSettings() {
+        long previousCheckIntervalTicks = checkIntervalTicks;
         String zoneName = plugin.getConfig().getString("schedule.timezone", "Europe/Moscow");
         try {
             zone = ZoneId.of(zoneName == null ? "Europe/Moscow" : zoneName);
@@ -112,7 +112,7 @@ final class RestartManager {
                 configuredAnnouncements.add(seconds);
             }
         }
-        announcementSeconds = Set.copyOf(configuredAnnouncements);
+        announcementSeconds = List.copyOf(configuredAnnouncements);
 
         announcementSound = readSound(
                 "announcements.sound",
@@ -135,6 +135,18 @@ final class RestartManager {
         } else {
             recreateBossBar();
             updateBossBar(getRemainingSeconds());
+        }
+
+        // A config reload may change the polling interval. Replace the old task
+        // rather than leaving the previous period active until the next restart.
+        if (ticker != null && previousCheckIntervalTicks != checkIntervalTicks) {
+            ticker.cancel();
+            ticker = Bukkit.getScheduler().runTaskTimer(
+                    plugin,
+                    this::tick,
+                    checkIntervalTicks,
+                    checkIntervalTicks
+            );
         }
     }
 
