@@ -1,0 +1,21 @@
+name: CW-AutoRestart
+version: 1.0.0
+main: dev.cw.autorestart.CWAutoRestart
+api-version: '1.21.4'
+authors: [CW]
+description: Ежедневный автоматический рестарт сервера по московскому времени.
+
+commands:
+  restarttime:
+    description: Показывает время до следующего рестарта.
+    usage: /restarttime
+    aliases: [rt]
+  cwautorestart:
+    description: Управление автоматическим рестартом.
+    usage: /cwautorestart <now|force|cancel|reload>
+    aliases: [autorestart]
+
+permissions:
+  autorestart.admin:
+    description: Позволяет запускать, отменять и перенастраивать рестарт.
+    default: op
