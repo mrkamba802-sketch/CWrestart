@@ -1,0 +1,65 @@
+# CW-AutoRestart configuration
+# Paper 1.21.4+; plugin bytecode target: Java 21.
+
+schedule:
+  timezone: "Europe/Moscow"
+  restart-time: "04:00:00"
+  countdown-seconds: 180
+  check-interval-ticks: 20
+
+bossbar:
+  enabled: true
+  title: "&c&lПЕРЕЗАГРУЗКА СЕРВЕРА ЧЕРЕЗ: &e{time}"
+  color: RED
+  style: SOLID
+
+announcements:
+  # Seconds before the deadline when a chat message and sound are sent.
+  seconds: [180, 120, 90, 60, 30, 5, 4, 3, 2, 1]
+  sound: BLOCK_NOTE_BLOCK_PLING
+  sound-volume: 1.0
+  sound-pitch: 1.0
+  default-message: "&c&l[Рестарт] &fПерезагрузка через &e{duration}&f!"
+  messages:
+    "180": "&c&l[Рестарт] &fПерезагрузка сервера через &e3 минуты&f!"
+    "120": "&c&l[Рестарт] &fПерезагрузка сервера через &e2 минуты&f!"
+    "90": "&c&l[Рестарт] &fПерезагрузка сервера через &e1 минуту 30 секунд&f!"
+    "60": "&c&l[Рестарт] &fПерезагрузка сервера через &e1 минуту&f!"
+    "30": "&c&l[Рестарт] &fПерезагрузка сервера через &e30 секунд&f!"
+    "5": "&c&l[Рестарт] &fПерезагрузка через &e5 секунд&f!"
+    "4": "&c&l[Рестарт] &fПерезагрузка через &e4 секунды&f!"
+    "3": "&c&l[Рестарт] &fПерезагрузка через &e3 секунды&f!"
+    "2": "&c&l[Рестарт] &fПерезагрузка через &e2 секунды&f!"
+    "1": "&c&l[Рестарт] &fПерезагрузка через &e1 секунду&f!"
+
+countdown:
+  final-title: "&c&l{seconds}"
+  final-subtitle: "&fСервер перезагружается..."
+  final-sound: BLOCK_NOTE_BLOCK_PLING
+  final-sound-volume: 1.0
+  final-sound-base-pitch: 0.8
+  final-sound-pitch-step: 0.15
+
+restart:
+  final-message: "&c&l[Рестарт] &fПерезагрузка сервера..."
+  kick-reason: "&c&lСЕРВЕР ПЕРЕЗАГРУЖАЕТСЯ\n&7Плановый ежедневный рестарт. Заходите через 1 минуту!"
+  shutdown-delay-ticks: 10
+  # Empty = Bukkit.shutdown(). Otherwise runs this command as console after the delay.
+  shutdown-command: ""
+
+messages:
+  no-permission: "&cУ вас нет прав на выполнение этой команды."
+  usage: "&eИспользование: /cwautorestart <now|force|cancel|reload>"
+  already-running: "&cОбратный отсчет уже запущен."
+  started: "&aПринудительный рестарт запущен. До перезагрузки: &e{duration}&a."
+  cancelled: "&a&l[Рестарт] &fПерезагрузка отменена администратором."
+  reloaded: "&aКонфигурация CW-AutoRestart перезагружена."
+  restarttime-next: "&aДо рестарта осталось: &e{duration}&a."
+  restarttime-active: "&cИдет обратный отсчет! До рестарта: &e{seconds} сек. (&e{time}&e)&c."
+
+format:
+  # Three Russian plural forms: 1, 2-4, 5-0/11-14.
+  units:
+    hour: ["час", "часа", "часов"]
+    minute: ["минуту", "минуты", "минут"]
+    second: ["секунду", "секунды", "секунд"]
